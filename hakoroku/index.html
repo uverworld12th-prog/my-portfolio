@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>箱六 HAKOROKU｜六粒を選んで詰めるチョコレート（架空のブランド）</title>
+<meta name="description" content="ふたを開けて、8つの味から六粒を選ぶ。架空のショコラトリー「箱六」の自主制作サイトです。注文はできません。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E8B4AE">
+<meta property="og:title" content="箱六 HAKOROKU｜六粒を選んで詰めるチョコレート">
+<meta property="og:description" content="ふたを開けて六粒を選ぶ。架空のブランドの自主制作サイト。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uverworld12th-prog.github.io/my-portfolio/hakoroku/">
+<meta property="og:image" content="https://uverworld12th-prog.github.io/my-portfolio/hakoroku/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%234A0E1B'/%3E%3Cg fill='%23E3A982'%3E%3Ccircle cx='11' cy='8' r='3'/%3E%3Ccircle cx='21' cy='8' r='3'/%3E%3Ccircle cx='11' cy='16' r='3'/%3E%3Ccircle cx='21' cy='16' r='3'/%3E%3Ccircle cx='11' cy='24' r='3'/%3E%3Ccircle cx='21' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#picker">チョコを選ぶ場所へ</a>
+
+<main>
+<section class="open" id="start" aria-label="箱を開けて六粒を選ぶ">
+  <div class="stage" id="stage">
+<header class="top">
+  <a class="brand" href="#start" aria-label="箱六 トップへ">箱六</a>
+  <p class="fiction">架空のブランド・自主制作</p>
+  <button id="sound" class="sound" type="button" aria-pressed="false">音 なし</button>
+</header>
+    <div class="hero" id="hero">
+      <h1><span>贈る人を思い浮かべて</span><span>六粒を選ぶ</span></h1>
+      <button class="openbtn" id="openBtn" type="button">ふたを開ける</button>
+    </div>
+
+    <div class="box" id="box">
+      <img class="tray" src="assets/box.webp" alt="六つに仕切られた空のチョコレートの箱" width="800" height="1132">
+      <div class="slots" id="slots"></div>
+      <div class="lid" id="lid" aria-hidden="true">
+        <img src="assets/lid.webp" alt="" width="800" height="1134">
+        <div class="foil" id="foil"><b>箱六</b><i>HAKOROKU</i></div>
+      </div>
+    </div>
+
+    <div class="picker" id="picker">
+      <div class="status">
+        <p class="left" aria-live="polite" id="left"></p>
+        <p class="note" id="note"></p>
+      </div>
+      <div class="flavors" id="flavors" role="group" aria-label="8つの味"></div>
+      <div class="done" id="done" hidden>
+        <button class="primary" id="closeBtn" type="button">ふたを閉じてカードにする</button>
+        <p>替えたい粒は 箱の中を押すと戻せます</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cut" aria-labelledby="cutT">
+  <div class="cutText">
+    <h2 id="cutT">塩キャラメルを<br>半分に切ると</h2>
+    <p>殻は薄く、歯を入れるとすぐ割れます。先に塩キャラメル、あとからミルクのガナッシュが来ます。</p>
+  </div>
+  <div class="cutPhoto">
+    <img src="assets/cut.webp" alt="半分に切った塩キャラメルのボンボン。薄い殻の中に、飴色のキャラメルと、ミルクのガナッシュが重なっている" width="1024" height="1536" loading="lazy">
+    <ol class="layers"><li style="--x:81%;--y:66%">殻</li><li style="--x:57%;--y:70%">塩キャラメル</li><li style="--x:57%;--y:80%">ミルクのガナッシュ</li></ol>
+  </div>
+</section>
+
+<section class="list" aria-labelledby="listT">
+  <h2 id="listT">八つの味</h2>
+  <ul id="flavorList"></ul>
+</section>
+
+<section class="facts" aria-labelledby="factT">
+  <h2 id="factT">箱のこと</h2>
+  <dl>
+    <div><dt>中身</dt><dd>六粒　同じ味も重ねられます</dd></div>
+    <div><dt>大きさ</dt><dd>縦15.6×横11×高さ3cm</dd></div>
+    <div><dt>値段</dt><dd>2,700円（税込）</dd></div>
+    <div><dt>日もち</dt><dd>18度以下で14日</dd></div>
+    <div><dt>お酒</dt><dd>ラムレーズンの一粒だけに使います</dd></div>
+  </dl>
+  <button class="ghost" id="backTop" type="button">箱にもどる</button>
+</section>
+</main>
+
+<footer><p>箱六は架空のブランドです。商品・値段・大きさはすべて作り話で、注文はできません。写真はAIで作りました。入力した名前はどこにも送りません。</p></footer>
+
+<dialog class="cardDlg" id="cardDlg" aria-labelledby="cardTo">
+  <div class="card" id="card" tabindex="-1">
+    <p class="cardBrand">箱六</p>
+    <label class="to"><input id="toName" maxlength="10" placeholder="贈る人の名前" autocomplete="off" aria-label="贈る人の名前"><span id="cardTo">へ</span></label>
+    <div class="cardGrid" id="cardGrid"></div>
+    <p class="cardMix" id="cardMix"></p>
+  </div>
+  <div class="cardBtns">
+    <button class="primary" id="saveBtn" type="button">カードを保存</button>
+    <button class="ghost" id="againBtn" type="button">選び直す</button>
+  </div>
+</dialog>
+<script src="bonbons.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
