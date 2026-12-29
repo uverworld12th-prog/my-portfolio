@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>湯宿 くもま｜曇った窓を拭くと湯が見える宿（架空の宿）</title>
+<meta name="description" content="曇った窓を指で拭くと、雪の露天風呂が見える。架空の湯宿「くもま」の自主制作サイトです。予約はできません。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B2A44">
+<meta property="og:title" content="湯宿 くもま｜曇った窓を拭くと湯が見える宿">
+<meta property="og:description" content="窓を指で拭くサイト。架空の宿の自主制作です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uverworld12th-prog.github.io/my-portfolio/kumoma/">
+<meta property="og:image" content="https://uverworld12th-prog.github.io/my-portfolio/kumoma/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231B2A44'/%3E%3Cpath d='M5 21c5-9 9 5 14-4s6-5 8-7' fill='none' stroke='%23F2B66B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#times">時間を選ぶ場所へ</a>
+<main>
+<section class="win" id="start" aria-label="曇った窓を拭く">
+  <div class="glass" id="glass">
+    <img id="scene" alt="" draggable="false">
+    <canvas id="fog" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="brand" href="#start">湯宿 くもま</a>
+      <p class="fiction">架空の宿・自主制作</p>
+      <button id="sound" type="button" aria-pressed="false">音 なし</button>
+    </header>
+    <h1 class="sr">曇った窓を指で拭くと 湯が見える</h1>
+  </div>
+  <div class="sill">
+    <div class="line"><p id="say" aria-live="polite"></p><button id="wipeAll" type="button">ぜんぶ拭く</button></div>
+    <div class="times" id="times" role="group" aria-label="湯に入る時間"></div>
+    <button class="primary" id="mail" type="button" disabled>この窓を葉書にする</button>
+  </div>
+</section>
+
+<section class="hours" aria-labelledby="hT">
+  <h2 id="hT">同じ湯に<br>三回入る宿です</h2>
+  <ol id="hours"></ol>
+</section>
+
+<section class="facts" aria-labelledby="fT">
+  <h2 id="fT">宿のこと</h2>
+  <dl>
+    <div><dt>部屋</dt><dd>四室だけ　どの部屋にも湯の見える窓</dd></div>
+    <div><dt>湯</dt><dd>外の湯がひとつ　一組ずつ入ります</dd></div>
+    <div><dt>食事</dt><dd>夕と朝　部屋に運びます</dd></div>
+    <div><dt>値段</dt><dd>おひとり 28,000円から（二食つき・税込）</dd></div>
+    <div><dt>着く時間</dt><dd>15時から18時まで</dd></div>
+  </dl>
+  <button class="ghost" id="back" type="button">窓にもどる</button>
+</section>
+</main>
+<footer><p>湯宿 くもまは架空の宿です。部屋・値段・時間はすべて作り話で、予約はできません。写真はAIで作りました。書いた名前はどこにも送りません。</p></footer>
+
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="card" id="card" tabindex="-1">
+    <canvas id="pic" role="img" aria-label="あなたが拭いた窓"></canvas>
+    <div class="write">
+      <p id="dT"></p>
+      <label><input id="name" maxlength="10" placeholder="誰に送る？" autocomplete="off" aria-label="葉書を送る人の名前"><span>さま</span></label>
+      <p class="from">湯宿 くもま</p>
+    </div>
+  </div>
+  <div class="btns"><button class="primary" id="save" type="button">葉書を保存</button><button class="ghost" id="again" type="button">もう一度 曇らせる</button></div>
+</dialog>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
