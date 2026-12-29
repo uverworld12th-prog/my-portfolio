@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>二百瓦｜押している間だけ豆が落ちる珈琲豆屋（架空の店）</title>
+<meta name="description" content="ボタンを押している間だけ豆が落ちる。200gまで混ぜると、自分の配合のラベルになる。架空の珈琲豆屋「二百瓦」の自主制作サイトです。注文はできません。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A9CDBD">
+<meta property="og:title" content="二百瓦｜押している間だけ豆が落ちる珈琲豆屋">
+<meta property="og:description" content="200gを自分で量るサイト。架空の店の自主制作です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uverworld12th-prog.github.io/my-portfolio/nihyakugram/">
+<meta property="og:image" content="https://uverworld12th-prog.github.io/my-portfolio/nihyakugram/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23A9CDBD'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='8' fill='%233A1A10'/%3E%3Cpath d='M5 16c6-4 9 4 22 0' stroke='%23A9CDBD' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#pour">豆を選ぶ場所へ</a>
+<main>
+<section class="shop" id="start" aria-label="豆を200g量る">
+  <header class="top"><a class="brand" href="#start">二百瓦</a><p class="fiction">架空の店・自主制作</p><button id="sound" type="button" aria-pressed="false">音 なし</button></header>
+  <h1 id="h1"><span>押している間だけ</span><span>豆が落ちる</span></h1>
+  <div class="bench" id="bench">
+    <canvas id="jar" aria-hidden="true"></canvas>
+    <div class="scale"><i class="plate"></i><div class="body"><p class="num" id="num" aria-live="off">0</p><p class="unit">g</p></div></div>
+  </div>
+  <div class="ctrl">
+    <p id="say" aria-live="polite"></p>
+    <div class="pour" id="pour" role="group" aria-label="三つの煎り。押している間だけ落ちる"></div>
+    <div class="done" id="done" hidden><button class="primary" id="label" type="button">ラベルを貼る</button></div>
+    <button class="reset" id="reset" type="button">豆を戻す</button>
+  </div>
+</section>
+
+<section class="roasts" aria-labelledby="rT">
+  <div class="shot"><img src="assets/scoop.webp" alt="ステンレスの匙からこぼれる三色の珈琲豆" width="1024" height="1536" loading="lazy"></div>
+  <div class="txt"><h2 id="rT">三つの煎りしか<br>置いていません</h2><ul id="list"></ul></div>
+</section>
+
+<section class="facts" aria-labelledby="fT">
+  <h2 id="fT">店のこと</h2>
+  <dl>
+    <div><dt>量</dt><dd>200gだけ　混ぜ方は自由です</dd></div>
+    <div><dt>値段</dt><dd>どう混ぜても 1,900円（税込）</dd></div>
+    <div><dt>挽き方</dt><dd>豆のまま　挽くなら細・中・粗</dd></div>
+    <div><dt>焼く日</dt><dd>水曜と土曜</dd></div>
+  </dl>
+  <button class="ghost" id="back" type="button">もう一度 量る</button>
+</section>
+</main>
+<footer><p>二百瓦は架空の店です。商品・値段・焼く日はすべて作り話で、注文はできません。写真はAIで作りました。書いた名前はどこにも送りません。</p></footer>
+
+<dialog id="dlg" aria-labelledby="lT">
+  <div class="tag" id="tag" tabindex="-1">
+    <p class="tb">二百瓦</p>
+    <label><input id="name" maxlength="8" placeholder="豆の名前" autocomplete="off" aria-label="この豆の名前"></label>
+    <canvas id="pic" role="img" aria-label="あなたが量った瓶"></canvas>
+    <p class="taste" id="lT"></p>
+    <p class="mix" id="mix"></p>
+  </div>
+  <div class="btns"><button class="primary" id="save" type="button">ラベルを保存</button><button class="ghost" id="again" type="button">量り直す</button></div>
+</dialog>
+<script src="beans.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
